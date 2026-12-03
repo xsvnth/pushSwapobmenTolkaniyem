@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/02 23:58:07 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/03 00:42:23 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,10 @@ void	push(t_stack *stack, t_node *new)
 
 t_node	*poptop(t_stack *stack)
 {
+	t_node	*popped;
+	t_node	*tail;
+	t_node	*first;
+
 	if (!stack)
 		return (NULL);
 	popped = stack->head;

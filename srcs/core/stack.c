@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 01:01:07 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/04 01:12:34 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,31 +85,10 @@ void	addbottom(t_stack *stack, t_node *node)
 
 void	pushtop(t_stack *stack, t_node *new)
 {
-	// 	t_node	*first;
-	// t_node	*tail;
 	if (!stack || !new)
 		return ;
 	addbottom(stack, new);
 	stack->head = new;
-	//
-	// if (!stack->head)
-	// {
-	// 	stack->head = new;
-	// 	new->next = new;
-	// 	new->prev = new;
-	// 	stack->size = 1;
-	// }
-	// else
-	// {
-	// 	first = stack->head;
-	// 	tail = first->prev;
-	// 	new->next = first;
-	// 	new->prev = tail;
-	// 	first->prev = new;
-	// 	tail->next = new;
-	// 	stack->head = new;
-	// 	stack->size++;
-	// }
 }
 
 void	freestack(t_stack *stack)

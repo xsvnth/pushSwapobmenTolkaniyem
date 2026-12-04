@@ -6,11 +6,12 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/03 01:22:31 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:05:32 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
+#include "printfPovedeniyeFunktsii/ft_printf.h"
 
 t_node	*newnode(int val, int rank)
 {
@@ -26,8 +27,10 @@ t_node	*newnode(int val, int rank)
 	return (new);
 }
 
-void	init(t_stack *stack)
+void	initstack(t_stack *stack)
 {
+	if (!stack)
+		return ;
 	stack->head = NULL;
 	stack->size = 0;
 }
@@ -120,5 +123,22 @@ void	freestack(t_stack *stack)
 	{
 		detached = poptop(stack);
 		free(detached);
+	}
+}
+
+void	printstack(t_stack *stack)
+{
+	int		i;
+	t_node	*current;
+
+	if (!stack)
+		return ;
+	current = stack->head;
+	i = 0;
+	while (i < stack->size)
+	{
+		ft_printf("[%d]", current->val);
+		current = current->next;
+		i++;
 	}
 }

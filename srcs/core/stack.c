@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 00:05:32 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/04 01:01:07 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,33 +35,6 @@ void	initstack(t_stack *stack)
 	stack->size = 0;
 }
 
-void	pushtop(t_stack *stack, t_node *new)
-{
-	t_node	*first;
-	t_node	*tail;
-
-	if (!stack || !new)
-		return ;
-	if (!stack->head)
-	{
-		stack->head = new;
-		new->next = new;
-		new->prev = new;
-		stack->size = 1;
-	}
-	else
-	{
-		first = stack->head;
-		tail = first->prev;
-		new->next = first;
-		new->prev = tail;
-		first->prev = new;
-		tail->next = new;
-		stack->head = new;
-		stack->size++;
-	}
-}
-
 t_node	*poptop(t_stack *stack)
 {
 	t_node	*popped;
@@ -72,18 +45,15 @@ t_node	*poptop(t_stack *stack)
 		return (NULL);
 	popped = stack->head;
 	if (stack->size == 1)
-	{
 		stack->head = NULL;
-		stack->size--;
-		popped->next = popped;
-		popped->prev = popped;
-		return (popped);
+	else
+	{
+		tail = stack->head->prev;
+		first = stack->head->next;
+		stack->head = first;
+		stack->head->prev = tail;
+		tail->next = stack->head;
 	}
-	tail = stack->head->prev;
-	first = stack->head->next;
-	stack->head = first;
-	stack->head->prev = tail;
-	tail->next = stack->head;
 	popped->next = popped;
 	popped->prev = popped;
 	stack->size--;
@@ -111,6 +81,35 @@ void	addbottom(t_stack *stack, t_node *node)
 		tail->next = node;
 	}
 	stack->size++;
+}
+
+void	pushtop(t_stack *stack, t_node *new)
+{
+	// 	t_node	*first;
+	// t_node	*tail;
+	if (!stack || !new)
+		return ;
+	addbottom(stack, new);
+	stack->head = new;
+	//
+	// if (!stack->head)
+	// {
+	// 	stack->head = new;
+	// 	new->next = new;
+	// 	new->prev = new;
+	// 	stack->size = 1;
+	// }
+	// else
+	// {
+	// 	first = stack->head;
+	// 	tail = first->prev;
+	// 	new->next = first;
+	// 	new->prev = tail;
+	// 	first->prev = new;
+	// 	tail->next = new;
+	// 	stack->head = new;
+	// 	stack->size++;
+	// }
 }
 
 void	freestack(t_stack *stack)

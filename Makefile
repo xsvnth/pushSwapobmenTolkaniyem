@@ -1,5 +1,7 @@
 NAME = push_swap
-SRCS = srcs/core/main.c \
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = main.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_printf.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_puthex.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_putnbr.c \
@@ -19,12 +21,11 @@ SRCS = srcs/core/main.c \
 OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 $(NAME): $(OBJS)
-	cc -Wall -Wextra -Werror $(OBJS) -o $(NAME)
+	 $(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 %.o: %.c push_swap.h
-	cc -Wall -Wextra -Werror -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 clean:
 	rm -f $(OBJS)
 fclean: clean
 	rm -f $(NAME)
-re:
-	fclean all
+re: fclean all

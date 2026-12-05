@@ -1,0 +1,30 @@
+NAME = push_swap
+SRCS = srcs/core/main.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_printf.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_puthex.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_putnbr.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_putptr.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_putstr.c \
+	srcs/core/printfPovedeniyeFunktsii/ft_putunbr.c \
+	srcs/core/stack.c \
+	srcs/ops/push.c \
+	srcs/ops/push_instructions.c \
+	srcs/ops/rev_rotate.c \
+	srcs/ops/rev_rotate_instructions.c \
+	srcs/ops/rotate.c \
+	srcs/ops/rotate_instructions.c \
+	srcs/ops/swap.c \
+	srcs/ops/swap_instructions.c
+
+OBJS = $(SRCS:.c=.o)
+all: $(NAME)
+$(NAME): $(OBJS)
+	cc -Wall -Wextra -Werror $(OBJS) -o $(NAME)
+%.o: %.c push_swap.h
+	cc -Wall -Wextra -Werror -c $< -o $@
+clean:
+	rm -f $(OBJS)
+fclean: clean
+	rm -f $(NAME)
+re:
+	fclean all

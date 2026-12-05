@@ -6,12 +6,12 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 20:24:42 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/04 23:36:50 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/ft_printf.h"
-#include "../includes/push_swap.h"
+#include "../../push_swap.h"
+#include "../core/printfPovedeniyeFunktsii/ft_printf.h"
 
 t_node	*newnode(int val, int rank)
 {
@@ -100,6 +100,8 @@ void	freestack(t_stack *stack)
 	while (stack->size > 0)
 	{
 		detached = poptop(stack);
+		if (!detached)
+			break ;
 		free(detached);
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:53:30 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 23:36:06 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:11:49 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,15 +33,15 @@ typedef struct s_stack
 
 t_node	*newnode(int val, int rank);
 void	initstack(t_stack *stack);
-void	pushtop(t_stack *stack, t_node *new);
+int		addbottom(t_stack *stack, t_node *node);
+int		pushtop(t_stack *stack, t_node *new);
 t_node	*poptop(t_stack *stack);
-void	addbottom(t_stack *stack, t_node *node);
 void	freestack(t_stack *stack);
 void	printstack(t_stack *stack);
-void	swap(t_stack *s);
-void	push(t_stack *from, t_stack *to);
-void	rotate(t_stack *s);
-void	rev_rotate(t_stack *s);
+int		swap(t_stack *s);
+int		push(t_stack *from, t_stack *to);
+int		rotate(t_stack *s);
+int		rev_rotate(t_stack *s);
 void	sa(t_stack *a);
 void	sb(t_stack *b);
 void	ss(t_stack *a, t_stack *b);
@@ -53,6 +53,5 @@ void	rr(t_stack *a, t_stack *b);
 void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
-
 
 #endif

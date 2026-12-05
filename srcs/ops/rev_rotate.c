@@ -6,15 +6,16 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:38:30 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 23:34:08 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:11:08 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	rev_rotate(t_stack *s)
+int	rev_rotate(t_stack *s)
 {
-	if (!s || s->size < 2)
-		return ;
+	if (s->size < 2)
+		return (0);
 	s->head = s->head->prev;
+	return (1);
 }

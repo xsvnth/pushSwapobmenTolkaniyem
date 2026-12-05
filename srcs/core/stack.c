@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 22:31:43 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 23:36:50 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:12:12 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,12 +60,12 @@ t_node	*poptop(t_stack *stack)
 	return (popped);
 }
 
-void	addbottom(t_stack *stack, t_node *node)
+int	addbottom(t_stack *stack, t_node *node)
 {
 	t_node	*tail;
 
 	if (!stack || !node)
-		return ;
+		return (0);
 	if (!stack->head)
 	{
 		stack->head = node;
@@ -81,14 +81,15 @@ void	addbottom(t_stack *stack, t_node *node)
 		tail->next = node;
 	}
 	stack->size++;
+	return (1);
 }
 
-void	pushtop(t_stack *stack, t_node *new)
+int	pushtop(t_stack *stack, t_node *new)
 {
-	if (!stack || !new)
-		return ;
-	addbottom(stack, new);
+	if (!addbottom(stack, new))
+		return (0);
 	stack->head = new;
+	return (1);
 }
 
 void	freestack(t_stack *stack)

@@ -6,7 +6,7 @@
 /*   By: ahmelamr <ahmelamr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:12:51 by ahmelamr          #+#    #+#             */
-/*   Updated: 2026/12/04 23:33:54 by ahmelamr         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:48:35 by ahmelamr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void	pa(t_stack *a, t_stack *b)
 {
-	push(b, a);
-	write(1, "pa\n", 3);
+	if (push(b, a))
+		write(1, "pa\n", 3);
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
-	push(a, b);
-	write(1, "pb\n", 3);
+	if (push(a, b))
+		write(1, "pb\n", 3);
 }

@@ -1,4 +1,7 @@
 
+
+
+
 # Push_swap — Learning Resources
 
 ## 1. Doubly Linked Lists
@@ -10,7 +13,11 @@
 
 - [DigitalOcean — Stack in C](https://www.digitalocean.com/community/tutorials/stack-in-c)
 
-## 3. Practical Pointer Operations
+## 3. Enumerations
+
+- [cppreference — Enumerations in C](https://en.cppreference.com/w/c/language/enum)
+
+## 4. Practical Pointer Operations
 
 - [University of Tennessee — Insertion and Deletion](https://www.cs.utk.edu/)
 - [Prutor — Doubly Linked List Operations](https://prutor.ai/)
@@ -27,3 +34,5 @@
 8. Maintaining stack size
 
 **Goal:** Understand the data structure well enough to implement `sa`, `pa`, `ra`, and `rra` correctly.
+
+

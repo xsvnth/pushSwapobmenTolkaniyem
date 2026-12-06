@@ -16,7 +16,8 @@ SRCS = main.c \
 	srcs/ops/rotate.c \
 	srcs/ops/rotate_instructions.c \
 	srcs/ops/swap.c \
-	srcs/ops/swap_instructions.c
+	srcs/ops/swap_instructions.c \
+	srcs/core/data.c
 
 OBJS = $(SRCS:.c=.o)
 all: $(NAME)

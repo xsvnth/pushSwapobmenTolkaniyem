@@ -2,17 +2,16 @@
 
 int	main(void)
 {
-	t_stack	a;
-	t_stack	b;
 	t_node	*n1;
 	t_node	*n2;
 	t_node	*n3;
 	t_node	*n4;
 	t_node	*n5;
 	t_node	*n6;
+	t_data	d;
+	int		i;
 
-	initstack(&a);
-	initstack(&b);
+	initdata(&d);
 	n1 = newnode(2, 1);
 	n2 = newnode(1, 0);
 	n3 = newnode(3, 2);
@@ -21,37 +20,39 @@ int	main(void)
 	n6 = newnode(8, 5);
 	if (!n1 || !n2 || !n3 || !n4 || !n5 || !n6)
 		return (0);
-	addbottom(&a, n1);
-	addbottom(&a, n2);
-	addbottom(&a, n3);
-	addbottom(&a, n4);
-	addbottom(&a, n5);
-	addbottom(&a, n6);
-	ft_printf("a.size: %d\t", a.size);
-	ft_printf("b.size: %d\n", b.size);
-	printstack(&a);
+	addbottom(&d.a, n1);
+	addbottom(&d.a, n2);
+	addbottom(&d.a, n3);
+	addbottom(&d.a, n4);
+	addbottom(&d.a, n5);
+	addbottom(&d.a, n6);
+	ft_printf("a.size: %d\t", d.a.size);
+	ft_printf("b.size: %d\n", d.b.size);
+	printstack(&d.a);
 	ft_printf(":a\n");
-	printstack(&b);
+	printstack(&d.b);
 	ft_printf(":b\n");
-	sa(&a);
-	pb(&a, &b);
-	pb(&a, &b);
-	pb(&a, &b);
-	ra(&a);
-	rb(&b);
-	rra(&a);
-	rrb(&b);
-	sa(&a);
-	pa(&a, &b);
-	pa(&a, &b);
-	pa(&a, &b);
-	ft_printf("a.size: %d\t", a.size);
-	ft_printf("b.size: %d\n", b.size);
-	printstack(&a);
+	sa(&d);
+	pb(&d);
+	pb(&d);
+	pb(&d);
+	ra(&d);
+	rb(&d);
+	rra(&d);
+	rrb(&d);
+	sa(&d);
+	pa(&d);
+	pa(&d);
+	pa(&d);
+	ft_printf("a.size: %d\t", d.a.size);
+	ft_printf("b.size: %d\n", d.b.size);
+	printstack(&d.a);
 	ft_printf(":a\n");
-	printstack(&b);
+	printstack(&d.b);
 	ft_printf(":b\n");
-	freestack(&a);
-	freestack(&b);
+	i = 0;
+	while (i < 11)
+		ft_printf("%d\t", d.bench.count[i++]);
+	freedata(&d);
 	return (0);
 }

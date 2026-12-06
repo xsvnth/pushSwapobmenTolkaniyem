@@ -8,7 +8,8 @@ SRCS = main.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_putptr.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_putstr.c \
 	srcs/core/printfPovedeniyeFunktsii/ft_putunbr.c \
-	srcs/core/stack.c \
+	srcs/core/stackI.c \
+	srcs/core/stackII.c \
 	srcs/ops/push.c \
 	srcs/ops/push_instructions.c \
 	srcs/ops/rev_rotate.c \
